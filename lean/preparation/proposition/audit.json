@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At input one the lower list is empty and the restored leading one gives a valid single-digit numeral.",
+      "clause": "a059894-definition",
+      "conclusion": "The resulting base-two numeral has its original leading one followed by the complemented lower digits in reverse order.",
+      "definitions": "The little-endian digit list loses its last digit, then the lower digits are reversed and mapped by the complement before a one is appended.",
+      "dependencies": "Nat.digits and Nat.ofDigits use least-significant-first lists, which puts the restored leading one at the end.",
+      "hypotheses": "Positive input supplies a most significant digit equal to one and every lower digit is either zero or one.",
+      "nonvacuity": "Both the single-digit case and inputs with lower digits occur among the positive naturals.",
+      "quantifiers": "The bit description applies to the canonical expansion of each positive integer.",
+      "scope_and_credit": "This is the sequence defined in the NAME field of LeBrun’s A059894 entry, on the domain identified by its OFFSET field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The complement of the lower list at input one is empty and the reconstructed numeral still has its leading one.",
+      "clause": "a054429-definition",
+      "conclusion": "Base-two evaluation gives the complement-only value identified as A054429 in the dossier and Blueprint definition 1.2.",
+      "definitions": "The lower digits are complemented and the leading one is restored while the lower digits retain their order.",
+      "dependencies": "The definition uses the same digit extraction, natural digit complement and positional evaluation as the main sequence.",
+      "hypotheses": "The canonical binary expansion starts with one, so the last entry of its little-endian list is the digit to preserve.",
+      "nonvacuity": "Every positive natural input has a canonical expansion, including inputs with both zero and one lower digits.",
+      "quantifiers": "The auxiliary function is interpreted throughout the counting claim at positive natural inputs.",
+      "scope_and_credit": "This definition identifies the auxiliary sequence in Stephan’s October formula and adds no second conjecture about that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The canonical numeral for one has a single one and zero zero digits. No leading zero padding enters the counts.",
+      "clause": "canonical-digit-counts",
+      "conclusion": "A000120 corresponds to the count of one and A023416 corresponds to the count of zero in the original canonical expansion.",
+      "definitions": "Counting ones and zeros in little-endian binary lists gives the same multiplicities as counting in written binary numerals.",
+      "dependencies": "The clauses use Nat.digits at base two and List.count at the explicit digits one and zero.",
+      "hypotheses": "The original input is positive and each transformation restores a leading one, so all counts refer to positive numerals.",
+      "nonvacuity": "The counts include a genuine leading digit and apply both to single-digit and longer positive expansions.",
+      "quantifiers": "The displayed counts apply to canonical positive numerals, including the original and both transformed values.",
+      "scope_and_credit": "The October OEIS formula uses the two named counting sequences, and the frozen text spells out their meaning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantified claims include one, where the base-two logarithm is zero. The standalone initial value is stated at one.",
+      "clause": "positive-domain-and-logarithm",
+      "conclusion": "The logarithm supplies the exponent for the odd case and its successor supplies the exponent for the even case.",
+      "definitions": "The base-two natural logarithm in Lean agrees with the floor of the real base-two logarithm at positive inputs.",
+      "dependencies": "The target uses Nat.log at base two and natural exponents, consistent with binary positional length.",
+      "hypotheses": "The explicit condition of strict positivity matches the start at one and gives a canonical leading one.",
+      "nonvacuity": "The guards are satisfiable at one and cover the unbounded sequence of positive natural indices.",
+      "quantifiers": "Each recurrence and the counting identity covers every natural number strictly greater than zero.",
+      "scope_and_credit": "The domain comes from A059894 OFFSET and NAME. The floor and the two exponents occur in the August entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is handled as an explicit assertion, which supplies the initial condition for the paired recurrences.",
+      "clause": "initial-value",
+      "conclusion": "The complement-reversal sequence has the value one at index one, exactly as in the August formula.",
+      "definitions": "At the index one the binary numeral has just its leading digit and an empty lower word.",
+      "dependencies": "The expression uses the same stephanA059894 function as the two recurrence clauses and the digit-count clause.",
+      "hypotheses": "The assertion has no premise and the fixed index is the first index identified by the source offset.",
+      "nonvacuity": "The assertion at the concrete index one is unconditional and therefore cannot hold vacuously through a guard.",
+      "quantifiers": "The first assertion is a single equality at the fixed index one, followed in the target by universal clauses.",
+      "scope_and_credit": "The first equality is part of Stephan’s August 21 formula entry and appears in Blueprint theorem 1.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest included half-index is one, so the even recurrence starts at index two.",
+      "clause": "even-recurrence",
+      "conclusion": "The even-index value equals the original value plus the power of two whose exponent is the floored logarithm plus one.",
+      "definitions": "The two sequence terms use the same complement-reversal operation, and the logarithm is taken at base two.",
+      "dependencies": "Nat.log takes the original half-index as its argument. The addition of one is inside the exponent.",
+      "hypotheses": "Strict positivity is imposed on the half-index before the recurrence relates twice that index to the original.",
+      "nonvacuity": "Positive half-indices exist and reach every positive even index through multiplication by two.",
+      "quantifiers": "The even recurrence quantifies over every positive natural number used as the half-index.",
+      "scope_and_credit": "This is the even recurrence from Stephan’s August 21 formula, also present in Blueprint theorem 1.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index reached by the odd recurrence is three. The separate initial equality covers index one.",
+      "clause": "odd-recurrence",
+      "conclusion": "The odd-index value equals the original value plus two to the power of the floored base-two logarithm.",
+      "definitions": "Both sequence terms use the complement-reversal operation. The power of two uses the floor of the base-two logarithm.",
+      "dependencies": "The exponent is Nat.log of the original index at base two, with no successor applied to the exponent.",
+      "hypotheses": "Strict positivity is imposed on the parameter, with the sequence value at one supplied by the initial clause.",
+      "nonvacuity": "All odd indices above one occur from a positive parameter, so the universal statement covers an unbounded class.",
+      "quantifiers": "The odd recurrence quantifies over every positive natural number used in twice the index plus one.",
+      "scope_and_credit": "This is the odd recurrence from Stephan’s August 21 formula, also present in Blueprint theorem 1.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity includes the original input one, for which the leading one alone contributes to each transformed count.",
+      "clause": "digit-count-identity",
+      "conclusion": "The common-left-endpoint conjunction is equivalent by equality symmetry and transitivity to the printed three-term chain.",
+      "definitions": "Both transformed values are counted for ones, and the original canonical binary expansion is counted for zeros.",
+      "dependencies": "The target counts digits in base two, and the added one is outside the original zero count.",
+      "hypotheses": "The strict positivity guard covers both equalities. The restored leading ones make the transformed inputs positive.",
+      "nonvacuity": "The identity applies at every positive input, including numerals with and without lower zeros.",
+      "quantifiers": "The two equalities are required together for every positive natural input.",
+      "scope_and_credit": "Both equalities come from Stephan’s independently dated October 5 formula and are covered by Blueprint theorem 1.3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6d130fb751ce123807d59b75023dfcac324ddb1ba13c2d8e5379565b497621c7",
+  "repository": "lean4human/L4H-20261210-215932-92B5-StephanComplementReversalRecurrencesAndDigitCounts",
+  "reviewer_operation": "site-review-OYDVPBmo07xje3eMdH-yD2wKUPXL3NCyta2l_bgmCAo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived NAME, OFFSET, and both attributed FORMULA entries account for the two binary transformations, the positive input domain, the initial value, both power-of-two recurrences, and the two equalities of the digit-count chain. The eight anchored clauses together cover each of these obligations. The two 2003 entries are independent conjectures by Stephan. LeBrun is credited for the sequence and the pinned Trureturing theorem is credited for proving their conjunction.",
+  "source_digest": "85a5f93f286cdc3681501bc52b30755ec0fb97e40a6e8ed2ec665c55ed56f0a4",
+  "target_id": "proposition"
+}
