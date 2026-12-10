@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-215932-92B5-StephanComplementReversalRecurrencesAndDigitCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the sequence OEIS A059894. Write a positive integer in binary as $n=(1b_1\\cdots b_k)_2$, with $b_i\\in\\{0,1\\}$. Define $a(n)$ by retaining the leading one, reversing the lower digits and complementing them, so that its binary word consists of the leading one followed by $1-b_k,\\ldots,1-b_1$. Let $c(n)$ be OEIS A054429, which retains the leading one and complements the lower digits in their original order $1-b_1,\\ldots,1-b_k$. When $k=0$, the lower word is empty. Write $s_1(m)$ and $s_0(m)$ for the numbers of ones and zeros in the canonical binary expansion of a positive integer $m$ (OEIS A000120 and A023416, respectively).\n\nProve the two formulas conjectured by Ralf Stephan. The first, dated August 21, 2003, is the initial value and the two recurrences\n$$\n\\begin{aligned}\na(1)&=1,\\\\\na(2n)&=a(n)+2^{\\lfloor\\log_2 n\\rfloor+1},\\\\\na(2n+1)&=a(n)+2^{\\lfloor\\log_2 n\\rfloor}.\n\\end{aligned}\n$$\nThe second, dated October 5, 2003, is the digit-count identity\n$$s_1(a(n))=s_1(c(n))=s_0(n)+1.$$\nThe two recurrences and the digit-count identity are required for every positive integer $n$.",
+          "title": "Stephan’s complement-reversal recurrences and digit-count conjectures (OEIS A059894)",
+          "value": "The two identities give a recursive evaluation of the complement-reversal permutation and express its binary one count through the zero count of the original expansion. They also identify the one count with that of the complement-only transformation."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为 OEIS A059894 数列。将正整数的二进制展开写为 $n=(1b_1\\cdots b_k)_2$，其中 $b_i\\in\\{0,1\\}$。保留最高位的 1，将其余数位反转并逐位取反，由此定义 $a(n)$，其二进制数位由最高位的 1 和其后的 $1-b_k,\\ldots,1-b_1$ 组成。设 $c(n)$ 为 OEIS A054429 数列，它保留最高位的 1，按原顺序将其余数位取反为 $1-b_1,\\ldots,1-b_k$。当 $k=0$ 时，低位数位串为空。用 $s_1(m)$ 和 $s_0(m)$ 分别表示正整数 $m$ 的标准二进制展开中 1 和 0 的个数（分别为 OEIS A000120 和 A023416）。\n\n证明 Ralf Stephan 提出的两条公式。第一条发表于 2003 年 8 月 21 日，包含初值和两条递推式\n$$\n\\begin{aligned}\na(1)&=1,\\\\\na(2n)&=a(n)+2^{\\lfloor\\log_2 n\\rfloor+1},\\\\\na(2n+1)&=a(n)+2^{\\lfloor\\log_2 n\\rfloor}.\n\\end{aligned}\n$$\n第二条发表于 2003 年 10 月 5 日，是数位计数恒等式\n$$s_1(a(n))=s_1(c(n))=s_0(n)+1.$$\n两条递推式及数位计数恒等式均须对每个正整数 $n$ 成立。",
+          "title": "Stephan 关于二进制低位取反反转的递推与数位计数猜想（OEIS A059894）",
+          "value": "两条猜想给出二进制低位取反反转置换的递推计算方法，并将变换结果中 1 的个数与原二进制展开中 0 的个数联系起来，同时确定其与仅对低位取反所得数值的 1 的个数相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ralf Stephan"
+        ],
+        "locator": "OEIS A059894, FORMULA, August 21, 2003 (initial value and even/odd recurrences) and October 5, 2003 (digit-count identity); NAME and OFFSET specify the sequence and its starting index.",
+        "path": "README.md",
+        "prior_credit": "Marc LeBrun contributed A059894 on February 6, 2001. Ralf Stephan proposed both formulas in 2003. Trureturing’s Stephan Complement-Reversal Recurrences, Theorem 1.3, records a complete Lean proof of both formulas.",
+        "revision": "5469a06a33e6d850f9d84b04514faac0016424be",
+        "sha256": "85a5f93f286cdc3681501bc52b30755ec0fb97e40a6e8ed2ec665c55ed56f0a4"
+      },
+      "state": "preparing",
+      "target_digest": "e155f2bb94ac3769777a126d27964f818857596ee16168b1f1c28c9270f3b23d"
+    }
+  }
 }
