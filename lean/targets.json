@@ -24,6 +24,30 @@
           "value": "两条猜想给出二进制低位取反反转置换的递推计算方法，并将变换结果中 1 的个数与原二进制展开中 0 的个数联系起来，同时确定其与仅对低位取反所得数值的 1 的个数相同。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower digit list is empty at one. The initial value is explicit, the recurrences treat indices starting at two and three, and the counting chain includes one.",
+        "correspondence": {
+          "conclusion": "The target states the base value and both recurrences with the correct base-two exponents. It records both digit-count equalities with the first count as a common left member.",
+          "correspondence": "Natural logarithm at base two agrees with the floored base-two logarithm on positive integers. The conjunction of the two count equalities is equivalent to the printed chain.",
+          "definitions": "The README’s canonical binary words correspond to little-endian lists in Lean. Dropping the last digit isolates the lower digits, and restoring a final one preserves the most significant digit.",
+          "hypotheses": "The recurrences and counting chain use positive integer inputs, as indicated by the OEIS offset and by the description starting with a leading one.",
+          "reviewer": "site-review-OYDVPBmo07xje3eMdH-yD2wKUPXL3NCyta2l_bgmCAo",
+          "scope": "The target conjoins Stephan’s two separate FORMULA entries and covers each in full. The other comments and examples in the OEIS entry are contextual material.",
+          "source_statement": "The two dated FORMULA entries in OEIS A059894 jointly ask for the initial value, even and odd recurrences, and the full digit-count equality chain."
+        },
+        "dependencies": "The target imports the Mathlib binary digit infrastructure. The source identifies the original and auxiliary sequences, and the pinned dossier and Blueprint give the auxiliary digit operations and counts.",
+        "domains": "The argument is a positive natural number and all sequence values, digits, counts and exponents are natural numbers.",
+        "evidence": {
+          "audit_sha256": "8c568c56498e5afb874c3e7275757073a8e4ef9666543eab7471f916d7950bec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6d130fb751ce123807d59b75023dfcac324ddb1ba13c2d8e5379565b497621c7"
+        },
+        "nonvacuity": "Positive inputs include one and arbitrarily large indices, so the absolute base assertion and all three guarded universal clauses have instances.",
+        "preparer": "site-publication-5469a06a33e6d850f9d84b04514faac0016424be",
+        "reviewer": "site-review-OYDVPBmo07xje3eMdH-yD2wKUPXL3NCyta2l_bgmCAo",
+        "source_sha256": "85a5f93f286cdc3681501bc52b30755ec0fb97e40a6e8ed2ec665c55ed56f0a4",
+        "target_digest": "e155f2bb94ac3769777a126d27964f818857596ee16168b1f1c28c9270f3b23d"
+      },
       "source": {
         "authors": [
           "Ralf Stephan"
@@ -34,7 +58,7 @@
         "revision": "5469a06a33e6d850f9d84b04514faac0016424be",
         "sha256": "85a5f93f286cdc3681501bc52b30755ec0fb97e40a6e8ed2ec665c55ed56f0a4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e155f2bb94ac3769777a126d27964f818857596ee16168b1f1c28c9270f3b23d"
     }
   }
